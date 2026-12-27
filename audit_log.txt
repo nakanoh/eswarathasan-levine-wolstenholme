@@ -1,0 +1,143 @@
+Mathlib v4.36.0 at fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+$ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0, elapsed 0.053 s
+e22537ec0641e8824df3b754200598514760a7ec7da93e23f2e65ee256378893  Audit.lean
+57be6059cbea7566d77e6d8bcd7963605fcbccc2bc5a14debf79d0ada93dfcf9  EL/Basic.lean
+bc56b5f7f3f7035f4a848b60f26ed9c42281d53228de19fdb28a80777580d12e  EL/Blocks.lean
+0f4f5388660bae4b90ea9530ca133b554451c7dea7247d2c9afe81f67db9aef2  EL/Certificate.lean
+3bec343d00e9425ebc3d3b4e311dce5f508b00611e781739fa426364ef5223ab  EL/Complete.lean
+88a951318d86f95336c8948173d9d2f21efbcf1cade827c30330a4b1403ec316  EL/Digits.lean
+c4ab5fe95a96918c0fc6f2f7b901586e0f05b5c5d498fb7c9fefba021c961db2  EL/Div.lean
+c4d7a7d674ebd22d076f26d5bfd0e05e3feb389e5b171b6f01d9837d350ae7d5  EL/Formula.lean
+ce3414090cc55969e326bcf1e9fb936bbe89febc349949466a70af4926725514  EL/Instance.lean
+7831a95f24f5f3d9e4530a7927c03281346bcf2bae5db2db7e9a834476300ba5  EL/Lifts.lean
+571c7b46a147c69d02e8b67ec4072ada6fff919038546e8374bff9ab284eb42e  EL/Orders.lean
+1b031d496719f654f7a5e17f40c4d5355565c5e474253afdb9ff90e628842897  EL/Reduction.lean
+fdeb49ebe57839fd9f9a744b8305b7937312d6fe940db5019d182c6a61392788  EL/Reflection.lean
+5fc7159e131ee0a8b82d2603dabbc1372326a1729c13fac1ecf2fb592653ac35  EL/Residues.lean
+54c5b419b9b5ea32b304b8bfe5c03ccd025ada276b8a40813d4afc5152f0360a  EL/Scan.lean
+1e4f70effafdbd87e9c9c86b8c23d537579aaa9e39daa79c93923378c7c66b73  EL/Sound.lean
+a872bc0f4e96752b5bd5fc91c219c05b55843eacae6a0521bdf718974c71ad1f  EL/Tree.lean
+4697fb0d77c77b40151891ccae14afb30dfcf121244eb753e27cf35a34db1994  EL/Valuation.lean
+464e87b0a5abbaf350c5961b0341f487c3a2d107b7058d4d0a5b556ac03815c1  EL.lean
+19 Lean files, 0 prohibited identifiers
+$ lake build
+✔ [2171/2209] Built EL.Scan (880ms)
+✔ [2222/2251] Built EL.Basic (3.1s)
+✔ [2227/2253] Built EL.Div (1.4s)
+✔ [2229/2253] Built EL.Tree (2.9s)
+✔ [2235/2253] Built EL.Reflection (1.9s)
+✔ [2236/2255] Built EL.Blocks (1.0s)
+✔ [2244/2293] Built EL.Digits (2.0s)
+✔ [2246/2293] Built EL.Sound (2.1s)
+✔ [2269/2307] Built EL.Reduction (2.3s)
+✔ [2348/2493] Built EL.Formula (2.5s)
+✔ [2543/2655] Built EL.Residues (1.2s)
+✔ [2688/2702] Built EL.Lifts (1.5s)
+✔ [2690/2702] Built EL.Valuation (1.1s)
+✔ [2692/2702] Built EL.Orders (1.6s)
+✔ [2694/2702] Built EL.Certificate (48s)
+✔ [2696/2702] Built EL.Instance (3.4s)
+✔ [2698/2702] Built EL.Complete (2.1s)
+✔ [2700/2702] Built EL (1.6s)
+Build completed successfully (2702 jobs).
+exit 0, elapsed 69.922 s
+$ lake env lean Audit.lean
+'EL.Reg.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.Reg.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.Reg.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.Reg.neg' does not depend on any axioms
+'EL.reg_nat' depends on axioms: [propext, Quot.sound]
+'EL.reg_int' depends on axioms: [propext, Quot.sound]
+'EL.reg_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.reg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.Reg.inv_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.certificate' depends on axioms: [propext]
+'EL.exact2124679' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.explicit2124679' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.card2124679' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.finite2124679' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.ncard2124679' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.maximum2124679' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.no_four_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.valuations2124679' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.minimum_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.Wolstenholme.three_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.Wolstenholme.reg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.mem_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.mem_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.mem_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.digit_reg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.parent_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.digit_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.second_reg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.third_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.fourth_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.harmonic_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.seven_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.iff_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.exact_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.primeQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.reg_div_pow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.reg_div_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.reg_nat_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.Reg.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.Reg.downPow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.Reg.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.Reg.unit_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.seven_formula' depends on axioms: [propext, Quot.sound]
+'EL.iff_seven_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.prime2124679' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.leading2124679' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.wolstenholme2124679' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.cubic2124679' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.c2124679' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.negative2124679' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.half2124679' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.half_zero2124679' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.digits2124679' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.z2124679' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.q2124679' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.no_lift2124679' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.coefficient_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.val_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.val_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.val_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.read_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.read_wolstenholme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.read_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.extend_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.residue_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.residue_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.c_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.coeff_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.coeff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.mem_Z_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.mem_Q_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.mem_Q_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.walk_sound' depends on axioms: [propext]
+'EL.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.seven_encard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.Tree.seven_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.Tree.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.Tree.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.Tree.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.Tree.exact_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.Tree.iff_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.Tree.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.val_of_reg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.two_digit_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.lift_two_to_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.mem_Q_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.mem_Q_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0, elapsed 3.754 s
+PASS 94 public theorems checked, 0 extra dependencies
+Union = Classical.choice, Quot.sound, propext
