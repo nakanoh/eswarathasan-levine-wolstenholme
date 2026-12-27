@@ -1,0 +1,98 @@
+Lean 4.36.0, Linux x86_64
+Formal Conjectures reference commit d3dbc6f0a6e87ee69238d653b045db30ca5a6c63
+Reference source blob 12edaad61a532ed71ac218381f01a3d291d8ab05
+Definition retained in EL/Basic.lean
+
+Mathlib v4.36.0 tag resolved to fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Git object IDs computed on the local dependency checkout and compared
+with the root tree returned by GitHub for that commit.
+Mathlib fd12c44cd5a16792be66877b6e56b42a8d5a2b81 MATCH
+lake-manifest.json cfae335763cd8a978c9ea420c6c3998abf70acab MATCH
+lakefile.lean 627970913747f65a32e28feb5400212dae25af59 MATCH
+lean-toolchain 00f848359b1cdaf7c12cd6b7acc5b4364752e154 MATCH
+
+Kernel benchmark, initial standalone build of the 519 checkpoint proofs.
+These measurements cover the certificate only. They exclude Mathlib, the
+rational bridge, the general proof and the final audit. The final project
+uses Lean's module system. The kernel computation and checkpoints are unchanged.
+exit 0 elapsed 35.315 RSS KiB 538704
+'EL.walk_sound' depends on axioms: [propext]
+'EL.certificate' depends on axioms: [propext]
+EL.certificate :
+  EL.Checked 2124679 812187 1062339
+    { n := 421692, d := 1, u := 12588577015067137399796788, v := 2124649033085037707030930 }
+
+Independent all-prefix comparison with Python modular inverses.
+p=2124679, midpoint=1062339, chunks=519, last=1475
+H_(p-1) mod p^4 = 7789974034231319599150893, c=812187, -c mod p=1312492
+final (N,D,U,V) = (421692, 1, 12588577015067137399796788, 2124649033085037707030930)
+positive half-interval hits for both residues = 0
+PASS all checkpoint declarations match
+
+Final clean project build and public-theorem audit.
+The project .lake/build directory was removed from the build path before
+the run. The pinned dependencies used cached and locally built objects.
+The measurements are for this machine and vary with concurrent load.
+exit 0 elapsed 73.816 RSS KiB 1038716
+
+$ lake --wfail build
+Build completed successfully (2702 jobs).
+
+Optional kernel replay, separate from the build and public-theorem audit.
+The combined run of leanchecker -v EL returned exit 139 twice, including
+one retry with an enlarged process stack. No failing declaration was
+reported. The reason for this process-level failure was not established.
+The following check runs one process per proof module in the Lake environment.
+EL.lean only reexports its imports. Stack soft limit 128 MiB, LEAN_NUM_THREADS=1.
+$ leanchecker -v EL.Certificate
+replaying EL.Certificate
+EL.Certificate exit 0, 51.417 s
+$ leanchecker -v EL.Basic
+replaying EL.Basic
+EL.Basic exit 0, 6.609 s
+$ leanchecker -v EL.Blocks
+replaying EL.Blocks
+EL.Blocks exit 0, 4.671 s
+$ leanchecker -v EL.Complete
+replaying EL.Complete
+EL.Complete exit 0, 8.689 s
+$ leanchecker -v EL.Digits
+replaying EL.Digits
+EL.Digits exit 0, 9.701 s
+$ leanchecker -v EL.Div
+replaying EL.Div
+EL.Div exit 0, 5.862 s
+$ leanchecker -v EL.Formula
+replaying EL.Formula
+EL.Formula exit 0, 7.694 s
+$ leanchecker -v EL.Instance
+replaying EL.Instance
+EL.Instance exit 0, 26.680 s
+$ leanchecker -v EL.Lifts
+replaying EL.Lifts
+EL.Lifts exit 0, 11.066 s
+$ leanchecker -v EL.Orders
+replaying EL.Orders
+EL.Orders exit 0, 7.832 s
+$ leanchecker -v EL.Reduction
+replaying EL.Reduction
+EL.Reduction exit 0, 18.067 s
+$ leanchecker -v EL.Reflection
+replaying EL.Reflection
+EL.Reflection exit 0, 34.820 s
+$ leanchecker -v EL.Residues
+replaying EL.Residues
+EL.Residues exit 0, 9.617 s
+$ leanchecker -v EL.Scan
+replaying EL.Scan
+EL.Scan exit 0, 1.231 s
+$ leanchecker -v EL.Sound
+replaying EL.Sound
+EL.Sound exit 0, 2.883 s
+$ leanchecker -v EL.Tree
+replaying EL.Tree
+EL.Tree exit 0, 3.153 s
+$ leanchecker -v EL.Valuation
+replaying EL.Valuation
+EL.Valuation exit 0, 2.764 s
+Replay failures: []
