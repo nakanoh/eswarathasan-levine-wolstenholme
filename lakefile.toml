@@ -1,6 +1,6 @@
 name = "eswarathasan-levine-wolstenholme"
 version = "1.0.0"
-defaultTargets = ["EL"]
+defaultTargets = ["EL", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,10 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "EL"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Challenge"
+leanOptions = { warn.sorry = false }

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EL.Palomar.minimum_seven",
+    "EL.Palomar.explicit2124679",
+    "EL.Palomar.card2124679",
+    "EL.Palomar.maximum2124679",
+    "EL.Palomar.gap",
+    "EL.Palomar.iff_seven"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

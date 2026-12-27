@@ -65,13 +65,17 @@ def audit():
         emit(f'{hashlib.sha256(data).hexdigest()}  {rel}')
         txt = data.decode('utf-8')
         scanned = re.sub(r'^#print axioms (?=EL\.)', '', txt, flags=re.M)
+        if rel == Path("Challenge.lean"):
+            scanned = re.sub(r"^  sorry$", "", scanned, flags=re.M)
         hits = [(i, m.group()) for i, ln in enumerate(scanned.splitlines(), 1)
                 for m in bad.finditer(ln)]
         require(not hits, f'prohibited identifier in {rel} {hits}')
-        expected.update('EL.' + m for m in re.findall(r'^theorem\s+(\S+)', txt, re.M))
+        if rel.parent == Path("EL"):
+            expected.update('EL.' + m for m in re.findall(r'^theorem\s+(\S+)', txt, re.M))
     require(NEEDED <= expected, f'missing main declarations {NEEDED - expected}')
     emit(f'{len(sources)} Lean files, 0 prohibited identifiers')
     run('lake', 'build')
+    run('lake', 'build', 'Challenge')
     out = run('lake', 'env', 'lean', 'Audit.lean')
     records = re.findall(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", out)
     seen = set()
