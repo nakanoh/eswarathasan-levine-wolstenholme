@@ -1,4 +1,4 @@
-schema_version: "0.4"
+version: "v0.4"
 
 project:
   name: "Wolstenholme primes and indices of harmonic numbers with divisible numerators"
