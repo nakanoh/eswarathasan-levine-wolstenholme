@@ -92,28 +92,43 @@ The first run of the certificate alone took 35.315 seconds, with a peak RSS of 5
 
 ## Reproduction and audit
 
-In an environment with UTF-8 support, install elan and Python 3.10 or later, then run the following commands in the extracted directory.
+Use a Git checkout, elan, Python 3.10 or later, and Linux with a working
+bubblewrap installation. The pins in `lean-toolchain` and `lake-manifest.json`
+select Lean and Mathlib. From the repository root, run
 
 ```bash
-lake exe cache get
-lake build
-python3 scripts/audit.py
+sha256sum --check --strict SHA256SUMS
+python3 scripts/check_sources.py
 python3 scripts/reproduce.py
-```
-
-`scripts/audit.py` checks the versions, forbidden identifiers, build results, and `#print axioms` output for all public theorems. It updates `audit_log.txt`. The only permitted axiom dependencies are `propext`, `Classical.choice`, and `Quot.sound`. The audit also covers each private certificate lemma through the dependencies of the final theorems. You can regenerate the certificate with `scripts/reproduce.py --write`. After regenerating it, rerun the build and audit.
-
-The project pins its dependencies in `lean-toolchain` and `lake-manifest.json`. For verification we used a local Lake configuration pointing to local copies of Mathlib and its dependencies. The comparison of the Mathlib source tree and configuration files with the official release is recorded in `verification.txt`. The distribution uses the standard Git settings for fetching dependencies and excludes the local configuration and prebuilt files. It includes a CI definition. No remote runs or publication took place during verification.
-
-## Verification results
-
-After removing the project's build outputs, we ran `lake build`. The counts of errors and warnings were both 0. `lake --wfail build` also succeeded. The 19 Lean files contained 0 forbidden identifiers, and the axiom dependencies of all 94 public theorems were within the permitted set.
-
-As an additional check, we rechecked the compiled proofs using `leanchecker`, which ships with Lean. In this environment, the combined run of `leanchecker -v EL` stopped with exit code 139. When checked individually, all 17 modules containing proofs passed with exit code 0. `EL.lean` contains only imports. The cause of the failure in the combined run remains unknown. To reproduce the individual checks on Linux, run the following command after building.
-
-```bash
+lake exe cache get
+ulimit -s 131072
+lake --wfail build
+python3 scripts/audit.py
 lake env python3 scripts/replay.py
+lake comparator
 ```
+
+The default targets build the proof library and `Solution`. The six
+`EL.Palomar` statements in `Challenge` are comparison templates. Their proof
+placeholders are confined to that module. `lake comparator` checks the six
+solution proofs against the templates in the standard Linux sandbox.
+The permitted axioms are `propext`, `Quot.sound` and `Classical.choice`.
+
+The audit builds `Challenge` and `Audit` separately from the default targets,
+checks the toolchain and forbidden identifiers, and reads the axiom reports
+for 94 library theorems and six solution theorems. It writes
+`.lake/audit_log.txt`. The root `audit_log.txt` and `verification.txt` record
+the original library verification before the comparison targets were added.
+
+The replay script runs leanchecker once per tracked Lean source, including
+the certificate, the comparison modules and the audit. An earlier combined
+run of `leanchecker -v EL` exited with code 139. For the root module the
+script uses `--fresh EL` to select that exact module and replay its imports.
+All other modules are checked individually against their imports.
+
+To regenerate the certificate, run `python3 scripts/reproduce.py --write`.
+After any intentional changes, repeat the checks and refresh the manifest
+with `git ls-files -z -- ':!SHA256SUMS' | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS`.
 
 ## References
 

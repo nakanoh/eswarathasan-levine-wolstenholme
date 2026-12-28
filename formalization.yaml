@@ -1,0 +1,75 @@
+schema_version: "0.4"
+
+project:
+  name: "Wolstenholme primes and indices of harmonic numbers with divisible numerators"
+  description: >-
+    For Wolstenholme primes, the minimum cardinality of the index set is seven.
+    The six theorems characterize equality, prove a gap above seven and
+    determine the set for p = 2124679. The finiteness conjecture for all
+    primes remains open.
+  license: "Apache-2.0"
+  authors: ["Hirofumi Nakano"]
+  responsible_maintainers: ["Hirofumi Nakano"]
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B75", "11A07"]
+
+sources:
+  - title: "Wolstenholme primes and indices of harmonic numbers with divisible numerators"
+    authors: ["Hirofumi Nakano"]
+    type: "project README"
+    location: "https://github.com/nakanoh/eswarathasan-levine-wolstenholme/blob/85440264dbb6b28b0a01fc19a03ee8a8d1b5e5db/README.md"
+    relationship: "formalizes"
+  - title: "Eswarathasan–Levine conjecture"
+    authors: ["The Formal Conjectures Authors"]
+    type: "other"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/EswarathasanLevineConjecture.lean"
+    relationship: "adapts"
+    note: "EL.Basic retains the definition of harmonicNumDivisibleSet."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+
+review:
+  status: "AI-assisted formalization. No claim of independent review."
+
+verification:
+  scope: >-
+    Solution and all proof dependencies. Challenge contains six separate
+    theorem placeholders for comparison and is never imported by Solution.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+declarations:
+  - lean: "EL.Palomar.minimum_seven"
+    module: "Solution"
+    status: "proved"
+    note: "The least cardinality attained over Wolstenholme primes is seven."
+  - lean: "EL.Palomar.explicit2124679"
+    module: "Solution"
+    status: "proved"
+    note: "The theorem lists exactly the indices for p = 2124679."
+  - lean: "EL.Palomar.card2124679"
+    module: "Solution"
+    status: "proved"
+    note: "For p = 2124679 there are seven indices."
+  - lean: "EL.Palomar.maximum2124679"
+    module: "Solution"
+    status: "proved"
+    note: "For p = 2124679 the largest index is 9591355234978298838."
+  - lean: "EL.Palomar.gap"
+    module: "Solution"
+    status: "proved"
+    note: "The cardinality is seven or at least eleven for every Wolstenholme prime."
+  - lean: "EL.Palomar.iff_seven"
+    module: "Solution"
+    status: "proved"
+    note: "For a Wolstenholme prime, equality holds precisely when z = 2 and q = 0."
+
+acknowledgements: >-
+  The proofs use Lean and Mathlib. See NOTICE for the source of the index set definition.

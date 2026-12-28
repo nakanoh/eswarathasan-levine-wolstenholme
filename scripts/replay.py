@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Optional Linux replay of the project proof modules after lake build."""
+"""Replay every project module in its own process after building all targets."""
 import os
 from pathlib import Path
 import resource
@@ -16,17 +16,26 @@ def main():
         resource.setrlimit(resource.RLIMIT_STACK,
                            (target if hard == resource.RLIM_INFINITY else min(target, hard), hard))
     os.environ['LEAN_NUM_THREADS'] = '1'
-    modules = ['EL.' + path.stem for path in sorted((ROOT/'EL').glob('*.lean'))]
+    paths = subprocess.check_output(['git', 'ls-files', '-z', '*.lean'], cwd=ROOT, text=True)
+    modules = [path[:-5].replace('/', '.') for path in paths.split('\0') if path]
+    if not modules:
+        raise RuntimeError('no Lean modules found')
     modules.sort(key=lambda name: name != 'EL.Certificate')
     failed = []
     for name in modules:
-        print('$ leanchecker -v ' + name, flush=True)
+        # Ordinary matching treats EL as a prefix and replays all children
+        # concurrently. --fresh selects the exact root and checks its imports too.
+        cmd = ['leanchecker', '--verbose']
+        if name == 'EL':
+            cmd.append('--fresh')
+        cmd.append(name)
+        print('$ ' + ' '.join(cmd), flush=True)
         start = time.monotonic()
-        proc = subprocess.run(['leanchecker', '-v', name], cwd=ROOT)
+        proc = subprocess.run(cmd, cwd=ROOT)
         print(f'{name} exit {proc.returncode}, {time.monotonic()-start:.3f} s', flush=True)
         if proc.returncode:
             failed.append(name)
-    print('Replay failures:', failed)
+    print(f'Replayed {len(modules)} modules. Failures: {failed}')
     return int(bool(failed))
 
 if __name__ == '__main__':

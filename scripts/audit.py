@@ -10,7 +10,7 @@ import os
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-LOG = ROOT / 'audit_log.txt'
+LOG = ROOT / '.lake' / 'audit_log.txt'
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 VERSION = '4.36.0'
 REV = 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
@@ -57,7 +57,7 @@ def audit():
         sources.extend(Path(root) / x for x in filenames if x.endswith('.lean'))
     sources.sort()
     # Reject forbidden identifiers even in comments and strings.
-    bad = re.compile(r"(?<![\w'])(?:s[o]rry|ad[m]it|native[_]decide|un[s]afe|ax[i]oms?)(?![\w'])")
+    bad = re.compile(r"(?<![\w'])(?:s[o]rry|ad[m]it|native[_]decide|implemented_by|un[s]afe|ax[i]oms?)(?![\w'])")
     expected = set()
     for path in sources:
         rel = path.relative_to(ROOT)
@@ -72,10 +72,11 @@ def audit():
         require(not hits, f'prohibited identifier in {rel} {hits}')
         if rel.parent == Path("EL"):
             expected.update('EL.' + m for m in re.findall(r'^theorem\s+(\S+)', txt, re.M))
+    expected.update(json.loads((ROOT/'comparator.json').read_text())['theorem_names'])
     require(NEEDED <= expected, f'missing main declarations {NEEDED - expected}')
     emit(f'{len(sources)} Lean files, 0 prohibited identifiers')
-    run('lake', 'build')
-    run('lake', 'build', 'Challenge')
+    run('lake', '--wfail', 'build')
+    run('lake', '--wfail', 'build', 'Challenge', 'Audit')
     out = run('lake', 'env', 'lean', 'Audit.lean')
     records = re.findall(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", out)
     seen = set()
@@ -97,4 +98,5 @@ if __name__ == '__main__':
         emit(f'FAIL {exc}')
         sys.exit(1)
     finally:
+        LOG.parent.mkdir(exist_ok=True)
         LOG.write_text('\n'.join(lines) + '\n', encoding='utf-8')

@@ -1,6 +1,6 @@
 module
 
-import EL
+import Solution
 
 #print axioms EL.Reg.add
 #print axioms EL.Reg.sub
@@ -96,3 +96,10 @@ import EL
 #print axioms EL.lift_two_to_three
 #print axioms EL.mem_Q_two
 #print axioms EL.mem_Q_three
+
+#print axioms EL.Palomar.minimum_seven
+#print axioms EL.Palomar.explicit2124679
+#print axioms EL.Palomar.card2124679
+#print axioms EL.Palomar.maximum2124679
+#print axioms EL.Palomar.gap
+#print axioms EL.Palomar.iff_seven

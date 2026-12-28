@@ -5,23 +5,75 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     timeout-minutes: 60
     env:
-      LEAN_NUM_THREADS: 2
+      LEAN_NUM_THREADS: "2"
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Verify SHA256SUMS and coverage
+        run: |
+          sha256sum --check --strict SHA256SUMS
+          git ls-files | grep -vx SHA256SUMS | LC_ALL=C sort > "$RUNNER_TEMP/tracked"
+          cut -c67- SHA256SUMS | LC_ALL=C sort | diff -u "$RUNNER_TEMP/tracked" -
+
+      - name: Check module layout, comparison targets, secrets and temporary files
+        run: python3 scripts/check_sources.py
+
+      - name: Reproduce all checkpoints and independently check the residues
+        run: python3 scripts/reproduce.py
+
+      - name: Verify standard Linux bubblewrap sandbox
+        run: |
+          if ! command -v bwrap >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y bubblewrap
+          fi
+          bwrap --unshare-all --ro-bind / / -- /usr/bin/true
+
       - name: Install elan and the pinned Lean toolchain
         run: |
           curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
           sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
-      - name: Fetch pinned dependencies and Mathlib cache
-        run: lake exe cache get
-      - name: Reproduce all checkpoints and independently check the residues
-        run: python3 scripts/reproduce.py
-      - name: Build and audit every public theorem
-        run: python3 scripts/audit.py
+
+      - name: Fetch pinned dependencies and imported Mathlib modules
+        run: |
+          mapfile -t mods < <(awk '/^(public )?import Mathlib\./ {print $NF}' EL/*.lean *.lean | sort -u)
+          test "${#mods[@]}" -gt 0
+          lake exe cache get "${mods[@]}"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+      - name: Build proofs with warnings as errors
+        run: |
+          ulimit -s 131072
+          lake --wfail build
+
+      - name: Build Challenge and Audit, scan forbidden tokens and audit all theorem axioms
+        run: |
+          ulimit -s 131072
+          python3 scripts/audit.py
+
+      - name: Replay every tracked Lean module with leanchecker
+        run: lake env python3 scripts/replay.py
+
+      - name: Run lake comparator in the standard Linux sandbox
+        env:
+          LEAN_NUM_THREADS: "1"
+        run: |
+          ulimit -s 131072
+          test -z "${COMPARATOR_BWRAP:-}"
+          lake comparator
+
+      - name: Verify clean checkout and final SHA256SUMS
+        run: |
+          sha256sum --check --strict --quiet SHA256SUMS
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
